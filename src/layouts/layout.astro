@@ -1,0 +1,38 @@
+---
+// src/layouts/Layout.astro
+import '../styles/global.css'; // <--- IMPORTANTE: Importamos Tailwind aquí
+
+interface Props {
+  title: string;
+  description?: string; // Añadido para solucionar el error de TS en about.astro
+}
+
+const { title, description = "Portfolio Web de Antonio Carvajal" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <!-- Añadido 'bg-black' para forzar el modo oscuro globalmente -->
+  <body class="bg-black text-white overflow-x-hidden">
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+</style>
